@@ -21,7 +21,7 @@ static void transfer(int from, int to, long amount)
     pthread_mutex_lock(&accounts[to].lock);
 
     accounts[from].balance -= amount;
-    accounts[to].balance   += amount;
+    accounts[to].balance += amount;
 
     pthread_mutex_unlock(&accounts[to].lock);
     pthread_mutex_unlock(&accounts[from].lock);
@@ -32,7 +32,7 @@ static void *worker(void *arg)
     unsigned int seed = (unsigned int)(long)arg;
     for (int i = 0; i < transfers_per_thread; i++) {
         int from = rand_r(&seed) % NUM_ACCOUNTS;
-        int to   = (from + 1) % NUM_ACCOUNTS;
+        int to = (from + 1) % NUM_ACCOUNTS;
         long amt = rand_r(&seed) % 100;
         transfer(from, to, amt);
     }
